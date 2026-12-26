@@ -3,7 +3,7 @@
 /* ========================================
    テーマ設定用のCSS変数
    - Tailwindのユーティリティだけでは表現できない
-     「ライト/ダーク2系統＋OS設定追従」の値定義のため、
+     「ライト/ダーク2系統」の値定義のため、
      グローバルCSSとして維持
    ======================================== */
 :root {
@@ -26,7 +26,7 @@
   --duration-base: 260ms;
 }
 
-/* ダークモード（手動切替の最終優先） */
+/* ダークモード（data-theme は index.html のスクリプトと useTheme が設定） */
 :root[data-theme='dark'] {
   --bg-primary: #111827;
   --bg-secondary: #1f2937;
@@ -39,23 +39,6 @@
   --shadow-color-hover: rgba(0, 0, 0, 0.5);
   --header-bg: rgba(17, 24, 39, 0.8);
   --header-border: #374151;
-}
-
-/* OS設定（手動未指定時の初期値） */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']):not([data-theme='dark']) {
-    --bg-primary: #111827;
-    --bg-secondary: #1f2937;
-    --text-primary: #f9fafb;
-    --text-secondary: #9ca3af;
-    --accent-color: #6366f1;
-    --accent-color-soft: rgba(99, 102, 241, 0.16);
-    --border-color: #374151;
-    --shadow-color: rgba(0, 0, 0, 0.35);
-    --shadow-color-hover: rgba(0, 0, 0, 0.5);
-    --header-bg: rgba(17, 24, 39, 0.8);
-    --header-border: #374151;
-  }
 }
 
 /* テーマ切替時のズレ（タイムラグ）対策：一時的に全トランジション無効化
