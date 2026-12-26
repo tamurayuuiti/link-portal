@@ -5,7 +5,9 @@ import { getStorageItem } from './storage';
    ======================================== */
 export type Theme = 'light' | 'dark';
 
-const THEME_STORAGE_KEY = 'theme';
+// ユーザーがボタンで選んだテーマだけを保存する。index.html のスクリプトと同じキーにすること。
+// 以前の 'theme' には初回表示時の自動保存値も混ざっているため、別のキーにしている。
+export const THEME_STORAGE_KEY = 'theme-preference';
 
 function isValidTheme(value: string | null): value is Theme {
   return value === 'light' || value === 'dark';
@@ -24,5 +26,3 @@ export function getSavedTheme(): Theme | null {
 export function getInitialTheme(): Theme {
   return getSavedTheme() ?? getSystemTheme();
 }
-
-export { THEME_STORAGE_KEY };

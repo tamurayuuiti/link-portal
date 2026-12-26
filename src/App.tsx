@@ -1,7 +1,7 @@
 import { Code2, Sun, Moon } from 'lucide-react';
-import { useTheme } from './hooks/useTheme';
-import { PROJECT_LINKS } from './data/projectLinks';
-import { LinkCard } from './components/LinkCard';
+import { useTheme } from '@/hooks/useTheme';
+import { PROJECT_LINKS } from '@/data/projectLinks';
+import { LinkCard } from '@/components/LinkCard';
 
 /* ========================================
    App本体
@@ -15,9 +15,9 @@ function App() {
       {/* ヘッダー（タイトル＋テーマ切替） */}
       <header className="sticky top-0 z-20 border-b border-(--header-border) bg-(--header-bg) backdrop-blur-md backdrop-saturate-150 transition-colors duration-200">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-3.5">
-          <div className="flex items-center gap-2.5 leading-none" aria-label="サイトタイトル">
+          <div className="flex items-center gap-2.5 leading-none">
             <Code2 className="h-5.5 w-5.5 text-(--accent-color)" strokeWidth={2} />
-            <div className="text-lg font-bold tracking-wide md:text-xl">リンクポータル</div>
+            <h1 className="text-lg font-bold tracking-wide md:text-xl">リンクポータル</h1>
           </div>
           <div className="flex items-center gap-2">
             <button

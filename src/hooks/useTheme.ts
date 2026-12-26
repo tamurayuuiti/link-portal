@@ -1,11 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
-import { type Theme, THEME_STORAGE_KEY, getInitialTheme, getSavedTheme } from '../utils/theme';
-import { setStorageItem } from '../utils/storage';
+import { type Theme, THEME_STORAGE_KEY, getInitialTheme, getSavedTheme } from '@/utils/theme';
+import { setStorageItem } from '@/utils/storage';
 
 /* ========================================
    テーマ管理フック
-   - localStorage('theme') を保存先として維持
-   - OS設定（prefers-color-scheme）をユーザー未指定時の初期値として維持
+   - ボタンで切り替えたときだけ、選んだテーマを localStorage に保存
+   - 保存がない間は OS 設定（prefers-color-scheme）に追従
    - テーマ切替時の一時的なトランジション無効化（ズレ対策）を維持
    ======================================== */
 export function useTheme(): [Theme, () => void] {
@@ -15,7 +15,6 @@ export function useTheme(): [Theme, () => void] {
     const root = document.documentElement;
     root.classList.add('no-theme-transition');
     root.setAttribute('data-theme', theme);
-    setStorageItem(THEME_STORAGE_KEY, theme);
 
     const raf1 = requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -43,8 +42,10 @@ export function useTheme(): [Theme, () => void] {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
-  }, []);
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setStorageItem(THEME_STORAGE_KEY, next);
+    setTheme(next);
+  }, [theme]);
 
   return [theme, toggleTheme];
 }

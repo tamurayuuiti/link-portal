@@ -1,4 +1,4 @@
-import { type ProjectLink } from '../data/projectLinks';
+import { type ProjectLink } from '@/data/projectLinks';
 
 /* ========================================
    リンクカード
