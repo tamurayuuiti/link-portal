@@ -8,7 +8,6 @@ import {
   Image,
   Grid3x3,
   Gamepad2,
-  Home,
 } from 'lucide-react';
 
 /* ========================================
@@ -25,12 +24,6 @@ export interface ProjectLink {
    リンク集データ
    ======================================== */
 export const PROJECT_LINKS: ProjectLink[] = [
-  {
-    href: '#',
-    Icon: Home,
-    title: 'このサイト',
-    description: '自作Webアプリへまとめてアクセスできるポータルサイト。',
-  },
   {
     href: 'https://meal-pass-dashboard.vercel.app/',
     Icon: ChartColumn,
